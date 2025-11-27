@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily News - Cập nhật tin tức hàng ngày</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Daily<span>News</span></a>
+                <div class="nav-links">
+                    <a href="#">Trang chủ</a>
+                    <a href="#">Thời sự</a>
+                    <a href="#">Kinh tế</a>
+                    <a href="#">Thế giới</a>
+                    <a href="#">Văn hóa</a>
+                    <a href="#">Thể thao</a>
+                </div>
+            </nav>
+            <div class="date-display" id="current-date"></div>
+        </div>
+    </header>
+
+    <div class="breaking-news">
+        <div class="container breaking-content">
+            <span class="breaking-tag">Tin mới</span>
+            <div class="breaking-text">
+                <a href="#">Cập nhật tình hình kinh tế sau bài phát biểu của Thủ tướng - Xem ngay</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="container hero-content">
+            <h1>Cập nhật tin tức nóng hổi trong ngày</h1>
+            <p>Các thông tin mới nhất được tổng hợp và cập nhật liên tục từ nhiều nguồn tin chính thống, đảm bảo tính chính xác và khách quan.</p>
+            <a href="#" class="btn">Đọc ngay</a>
+        </div>
+    </div>
+
+    <div class="container news-container">
+        <div class="section-title">
+            <h2>Tin tức mới nhất</h2>
+            <a href="#" class="see-all">Xem tất cả</a>
+        </div>
+        <div class="news-grid">
+            <!-- Tin tức mới -->
+            <div class="news-card">
+                <img src="https://placehold.co/600x400" alt="Tin 1">
+                <div class="card-content">
+                    <h3>Hội nghị thượng đỉnh quốc tế về biến đổi khí hậu</h3>
+                    <p>Các nhà lãnh đạo thế giới đã có bài phát biểu quan trọng tại hội nghị thượng đỉnh...</p>
+                    <div class="news-meta">
+                        <span>1 giờ trước</span>
+                        <span>Thế giới</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Các news-card khác tương tự -->
+        </div>
+    </div>
+
+    <div class="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Danh mục tin tức</h2>
+            </div>
+            <div class="category-list">
+                <div class="category-item active">Tất cả</div>
+                <div class="category-item">Thời sự</div>
+                <div class="category-item">Kinh tế</div>
+                <div class="category-item">Chính trị</div>
+                <div class="category-item">Thế giới</div>
+                <div class="category-item">Văn hóa</div>
+                <div class="category-item">Giải trí</div>
+                <div class="category-item">Thể thao</div>
+                <div class="category-item">Công nghệ</div>
+                <div class="category-item">Sức khỏe</div>
+                <div class="category-item">Giáo dục</div>
+                <div class="category-item">Pháp luật</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container highlight-news">
+        <div class="highlight-card">
+            <div class="highlight-image">
+                <img src="https://placehold.co/800x500" alt="Tin nổi bật">
+            </div>
+            <div class="highlight-content">
+                <h2>Gói hỗ trợ an sinh xã hội 20.000 tỷ đồng chính thức được triển khai</h2>
+                <p>Chính phủ vừa ban hành Nghị định hướng dẫn triển khai gói hỗ trợ an sinh xã hội trị giá 20.000 tỷ đồng cho các đối tượng khó khăn...</p>
+                <div class="news-meta" style="margin-top: 1rem;">
+                    <span>Hôm nay, 08:30</span>
+                    <span>Thời sự</span>
+                </div>
+                <a href="#" class="btn" style="display: inline-block; margin-top: 1rem;">Đọc chi tiết</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container news-container">
+        <div class="section-title">
+            <h2>Tin đọc nhiều</h2>
+            <a href="#" class="see-all">Xem tất cả</a>
+        </div>
+        <div class="news-grid">
+            <!-- Tin đọc nhiều -->
+            <div class="news-card">
+                <img src="https://placehold.co/600x400" alt="Tin 2">
+                <div class="card-content">
+                    <h3>Giá vàng lập đỉnh mới, vượt 70 triệu đồng/lượng</h3>
+                    <p>Giá vàng trong nước tiếp tục tăng mạnh sau khi giá vàng thế giới lập đỉnh mới...</p>
+                    <div class="news-meta">
+                        <span>5 giờ trước</span>
+                        <span>Kinh tế</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Các news-card khác tương tự -->
+        </div>
+    </div>
+
+    <div class="newsletter">
+        <div class="container">
+            <h2>Đăng ký nhận tin mới hàng ngày</h2>
+            <p>Cập nhật tin tức nóng hổi nhất mỗi sáng ngay trong hộp thư của bạn. Hoàn toàn miễn phí!</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Nhập địa chỉ email của bạn">
+                <button type="submit">Đăng ký</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Daily News</h3>
+                    <p>Cổng thông tin điện tử cập nhật tin tức hàng ngày nhanh nhất, chính xác nhất.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Về chúng tôi</h3>
+                    <ul>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Tòa soạn</a></li>
+                        <li><a href="#">Thông tin liên hệ</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Chính sách</h3>
+                    <ul>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                        <li><a href="#">Quyền riêng tư</a></li>
+                        <li><a href="#">Khiếu nại</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Liên hệ</h3>
+                    <ul>
+                        <li><a href="#">Email: info@dailynews.vn</a></li>
+                        <li><a href="#">Hotline: 1900 1234</a></li>
+                        <li><a href="#">Địa chỉ: 123 Đường ABC, Hà Nội</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Daily News. Bản quyền thuộc về Daily News.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
