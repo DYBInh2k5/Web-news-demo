@@ -1,0 +1,10 @@
+{
+  "name": "DailyNews - Báo điện tử & Tin tức 24/7",
+  "short_name": "DailyNews",
+  "description": "Cổng thông tin điện tử cập nhật tin tức thời sự, kinh tế, công nghệ, thế giới, thể thao và văn hóa 24/7.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#e11d48",
+  "lang": "vi"
+}

@@ -1,180 +1,366 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily News - Cập nhật tin tức hàng ngày</title>
+    <title>DailyNews — Nhật báo điện tử | Tin tức 24/7</title>
+    <meta name="description" content="DailyNews - Nhật báo điện tử cập nhật tin tức thời sự, kinh doanh, thế giới, công nghệ, thể thao, văn hóa theo thời gian thực.">
+    <meta name="theme-color" content="#9f1239">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DailyNews — Nhật báo điện tử | Tin tức 24/7">
+    <meta property="og:description" content="Tin tức nóng hổi, tỷ giá, thời tiết và phân tích chuyên sâu cập nhật liên tục.">
+    <meta property="og:locale" content="vi_VN">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='32' fill='%23ffffff'%3ED%3Ctspan fill='%23be123c'%3EN%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo">Daily<span>News</span></a>
-                <div class="nav-links">
-                    <a href="#">Trang chủ</a>
-                    <a href="#">Thời sự</a>
-                    <a href="#">Kinh tế</a>
-                    <a href="#">Thế giới</a>
-                    <a href="#">Văn hóa</a>
-                    <a href="#">Thể thao</a>
-                </div>
-            </nav>
-            <div class="date-display" id="current-date"></div>
+    <!-- Top Utility Strip -->
+    <div class="utility-strip">
+        <div class="container utility-inner">
+            <div class="utility-left">
+                <span class="live-badge"><span class="pulse-dot"></span> LIVE</span>
+                <span id="current-date" class="utility-date">Đang tải ngày...</span>
+                <span class="sep hide-sm">•</span>
+                <span id="live-weather-top" class="utility-weather hide-sm" title="Dữ liệu thời tiết thực từ Open-Meteo">🌤️ Hà Nội: --°C</span>
+            </div>
+            <div class="utility-right">
+                <span id="live-usd-top" class="utility-rate hide-md" title="Tỷ giá thực tế">USD/VND: --</span>
+                <button type="button" class="utility-btn" id="refresh-news-btn" title="Tải tin mới nhất">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                    <span class="hide-sm">Làm mới</span>
+                </button>
+                <button type="button" class="utility-btn" id="open-saved-btn" aria-label="Tin đã lưu">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                    <span>Đã lưu</span>
+                    <span class="count-pill" id="saved-count">0</span>
+                </button>
+                <button type="button" class="utility-btn icon-only" id="theme-toggle" aria-label="Đổi giao diện Sáng / Tối" title="Sáng / Tối">
+                    <svg class="sun-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
         </div>
+    </div>
+
+    <!-- Classic Editorial Masthead -->
+    <header class="masthead">
+        <div class="container masthead-top">
+            <div class="masthead-left">
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div class="edition-note hide-sm">
+                    <strong>Ấn bản Điện tử</strong>
+                    <span id="feed-source-status">Đang đồng bộ tin trực tuyến...</span>
+                </div>
+            </div>
+
+            <a href="#" class="brand-masthead" id="logo-link">
+                <span class="brand-wordmark">DAILY<span>NEWS</span></span>
+                <span class="brand-tagline">NHANH CHÓNG &bull; CHÍNH XÁC &bull; KHÁCH QUAN</span>
+            </a>
+
+            <div class="masthead-search">
+                <div class="search-box">
+                    <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="search" id="search-input" placeholder="Tìm tin tức... ( / )" aria-label="Tìm kiếm tin tức">
+                    <button type="button" id="clear-search-btn" class="clear-search hidden" aria-label="Xóa tìm kiếm">&times;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Section Navigation -->
+        <nav class="section-nav" id="section-nav" aria-label="Chuyên mục báo">
+            <div class="container section-nav-inner">
+                <div class="nav-links" id="main-nav">
+                    <a href="#" data-category="Tất cả" class="active">Trang nhất</a>
+                    <a href="#category/Thời sự" data-category="Thời sự">Thời sự</a>
+                    <a href="#category/Thế giới" data-category="Thế giới">Thế giới</a>
+                    <a href="#category/Kinh doanh" data-category="Kinh doanh">Kinh doanh</a>
+                    <a href="#category/Công nghệ" data-category="Công nghệ">Công nghệ</a>
+                    <a href="#category/Thể thao" data-category="Thể thao">Thể thao</a>
+                    <a href="#category/Giải trí" data-category="Giải trí">Giải trí</a>
+                    <a href="#category/Sức khỏe" data-category="Sức khỏe">Sức khỏe</a>
+                    <a href="#category/Giáo dục" data-category="Giáo dục">Giáo dục</a>
+                    <a href="#category/Pháp luật" data-category="Pháp luật">Pháp luật</a>
+                </div>
+            </div>
+        </nav>
     </header>
 
-    <div class="breaking-news">
-        <div class="container breaking-content">
-            <span class="breaking-tag">Tin mới</span>
-            <div class="breaking-text">
-                <a href="#">Cập nhật tình hình kinh tế sau bài phát biểu của Thủ tướng - Xem ngay</a>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer-panel">
+            <div class="mobile-drawer-header">
+                <span class="brand-wordmark" style="font-size: 1.35rem;">DAILY<span>NEWS</span></span>
+                <button type="button" class="close-btn" id="close-mobile-menu" aria-label="Đóng menu">&times;</button>
+            </div>
+            <div class="mobile-nav-links" id="mobile-nav-links"></div>
+        </div>
+    </div>
+
+    <!-- Breaking Wire Strip -->
+    <div class="breaking-strip" role="region" aria-label="Tin nóng mới nhất">
+        <div class="container breaking-inner">
+            <span class="breaking-label">MỚI NHẬN</span>
+            <div class="breaking-marquee">
+                <a href="#" id="breaking-link">Đang tải bản tin mới nhất...</a>
+            </div>
+            <div class="breaking-arrows">
+                <button type="button" id="breaking-prev" aria-label="Tin trước">&lsaquo;</button>
+                <button type="button" id="breaking-next" aria-label="Tin sau">&rsaquo;</button>
             </div>
         </div>
     </div>
 
-    <div class="hero">
-        <div class="container hero-content">
-            <h1>Cập nhật tin tức nóng hổi trong ngày</h1>
-            <p>Các thông tin mới nhất được tổng hợp và cập nhật liên tục từ nhiều nguồn tin chính thống, đảm bảo tính chính xác và khách quan.</p>
-            <a href="#" class="btn">Đọc ngay</a>
-        </div>
-    </div>
+    <main id="main-content">
+        <!-- Broadsheet 3-Column Front Page (Trang nhất) -->
+        <section class="container front-page-section" id="front-page-section" aria-label="Trang nhất">
+            <div class="broadsheet-grid" id="broadsheet-grid">
+                <!-- Skeleton / Rendered dynamically -->
+            </div>
+        </section>
 
-    <div class="container news-container">
-        <div class="section-title">
-            <h2>Tin tức mới nhất</h2>
-            <a href="#" class="see-all">Xem tất cả</a>
-        </div>
-        <div class="news-grid">
-            <!-- Tin tức mới -->
-            <div class="news-card">
-                <img src="https://placehold.co/600x400" alt="Tin 1">
-                <div class="card-content">
-                    <h3>Hội nghị thượng đỉnh quốc tế về biến đổi khí hậu</h3>
-                    <p>Các nhà lãnh đạo thế giới đã có bài phát biểu quan trọng tại hội nghị thượng đỉnh...</p>
-                    <div class="news-meta">
-                        <span>1 giờ trước</span>
-                        <span>Thế giới</span>
+        <!-- Main News Stream + Live Sidebar -->
+        <section class="container newsroom-layout" id="news-feed-section">
+            <div class="stream-column">
+                <div class="stream-header">
+                    <div>
+                        <h2 id="feed-heading">Dòng sự kiện</h2>
+                        <p class="stream-subtitle" id="feed-subtitle">Tin tức cập nhật liên tục theo dòng thời gian</p>
+                    </div>
+                    <div class="stream-controls">
+                        <span class="result-count" id="result-count"></span>
+                        <select id="sort-select" aria-label="Sắp xếp tin">
+                            <option value="newest">Mới nhất</option>
+                            <option value="popular">Nổi bật</option>
+                        </select>
                     </div>
                 </div>
-            </div>
-            <!-- Các news-card khác tương tự -->
-        </div>
-    </div>
 
-    <div class="categories">
-        <div class="container">
-            <div class="section-title">
-                <h2>Danh mục tin tức</h2>
-            </div>
-            <div class="category-list">
-                <div class="category-item active">Tất cả</div>
-                <div class="category-item">Thời sự</div>
-                <div class="category-item">Kinh tế</div>
-                <div class="category-item">Chính trị</div>
-                <div class="category-item">Thế giới</div>
-                <div class="category-item">Văn hóa</div>
-                <div class="category-item">Giải trí</div>
-                <div class="category-item">Thể thao</div>
-                <div class="category-item">Công nghệ</div>
-                <div class="category-item">Sức khỏe</div>
-                <div class="category-item">Giáo dục</div>
-                <div class="category-item">Pháp luật</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="container highlight-news">
-        <div class="highlight-card">
-            <div class="highlight-image">
-                <img src="https://placehold.co/800x500" alt="Tin nổi bật">
-            </div>
-            <div class="highlight-content">
-                <h2>Gói hỗ trợ an sinh xã hội 20.000 tỷ đồng chính thức được triển khai</h2>
-                <p>Chính phủ vừa ban hành Nghị định hướng dẫn triển khai gói hỗ trợ an sinh xã hội trị giá 20.000 tỷ đồng cho các đối tượng khó khăn...</p>
-                <div class="news-meta" style="margin-top: 1rem;">
-                    <span>Hôm nay, 08:30</span>
-                    <span>Thời sự</span>
+                <!-- Horizontal Newspaper Rows -->
+                <div class="news-stream" id="news-stream">
+                    <!-- Rendered dynamically -->
                 </div>
-                <a href="#" class="btn" style="display: inline-block; margin-top: 1rem;">Đọc chi tiết</a>
-            </div>
-        </div>
-    </div>
 
-    <div class="container news-container">
-        <div class="section-title">
-            <h2>Tin đọc nhiều</h2>
-            <a href="#" class="see-all">Xem tất cả</a>
-        </div>
-        <div class="news-grid">
-            <!-- Tin đọc nhiều -->
-            <div class="news-card">
-                <img src="https://placehold.co/600x400" alt="Tin 2">
-                <div class="card-content">
-                    <h3>Giá vàng lập đỉnh mới, vượt 70 triệu đồng/lượng</h3>
-                    <p>Giá vàng trong nước tiếp tục tăng mạnh sau khi giá vàng thế giới lập đỉnh mới...</p>
-                    <div class="news-meta">
-                        <span>5 giờ trước</span>
-                        <span>Kinh tế</span>
+                <div class="empty-state hidden" id="empty-state">
+                    <h3>Không tìm thấy bài viết phù hợp</h3>
+                    <p>Hãy thử từ khóa khác hoặc quay lại Trang nhất.</p>
+                    <button type="button" class="btn btn-primary" id="reset-filters-btn">Về Trang nhất</button>
+                </div>
+
+                <div class="load-more-wrap" id="load-more-wrap">
+                    <button type="button" class="btn btn-outline" id="load-more-btn">Xem thêm tin tức</button>
+                </div>
+            </div>
+
+            <!-- Live Newspaper Sidebar -->
+            <aside class="sidebar" aria-label="Bảng tin & Tiện ích">
+                <!-- Live Weather 3 Regions -->
+                <div class="sidebar-box">
+                    <div class="box-header">
+                        <h3>🌤️ Thời tiết trực tuyến</h3>
+                        <span class="box-badge live">LIVE</span>
+                    </div>
+                    <div class="weather-grid" id="weather-widget">
+                        <div class="weather-loading">Đang tải dữ liệu Open-Meteo...</div>
                     </div>
                 </div>
+
+                <!-- Live Market & Forex -->
+                <div class="sidebar-box">
+                    <div class="box-header">
+                        <h3>📊 Tỷ giá &amp; Tiền số</h3>
+                        <span class="box-badge live">LIVE</span>
+                    </div>
+                    <div class="market-rows" id="market-widget">
+                        <div class="weather-loading">Đang cập nhật tỷ giá thực...</div>
+                    </div>
+                </div>
+
+                <!-- Most Read -->
+                <div class="sidebar-box">
+                    <div class="box-header">
+                        <h3>🔥 Đọc nhiều nhất</h3>
+                    </div>
+                    <ol class="ranked-list" id="most-read-list"></ol>
+                </div>
+
+                <!-- Hot Topics -->
+                <div class="sidebar-box">
+                    <div class="box-header">
+                        <h3>🏷️ Từ khóa nóng</h3>
+                    </div>
+                    <div class="tag-cloud" id="tag-cloud"></div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Category Showcase Blocks (Only on Trang nhất) -->
+        <section class="category-showcase-band" id="category-showcase-band" aria-label="Chuyên mục nổi bật">
+            <div class="container showcase-grid" id="showcase-grid">
+                <!-- Rendered dynamically -->
             </div>
-            <!-- Các news-card khác tương tự -->
-        </div>
-    </div>
+        </section>
 
-    <div class="newsletter">
-        <div class="container">
-            <h2>Đăng ký nhận tin mới hàng ngày</h2>
-            <p>Cập nhật tin tức nóng hổi nhất mỗi sáng ngay trong hộp thư của bạn. Hoàn toàn miễn phí!</p>
-            <form class="newsletter-form">
-                <input type="email" placeholder="Nhập địa chỉ email của bạn">
-                <button type="submit">Đăng ký</button>
-            </form>
-        </div>
-    </div>
+        <!-- Newsletter -->
+        <section class="newsletter-band" aria-label="Đăng ký bản tin">
+            <div class="container newsletter-inner">
+                <div class="newsletter-copy">
+                    <span class="eyebrow">BẢN TIN SÁNG DAILYNEWS</span>
+                    <h2>Nhận điểm tin chọn lọc mỗi sáng lúc 07:00</h2>
+                    <p>Tổng hợp các tin tức quan trọng nhất về Thời sự, Kinh doanh và Công nghệ gửi thẳng vào hộp thư của bạn.</p>
+                </div>
+                <form class="newsletter-form" id="newsletter-form" novalidate>
+                    <input type="email" id="newsletter-email" placeholder="Nhập email của bạn..." required aria-label="Địa chỉ email">
+                    <button type="submit" class="btn btn-primary">Đăng ký</button>
+                </form>
+                <p class="newsletter-status hidden" id="newsletter-status"></p>
+            </div>
+        </section>
+    </main>
 
-    <footer>
+    <!-- Editorial Footer -->
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-column">
-                    <h3>Daily News</h3>
-                    <p>Cổng thông tin điện tử cập nhật tin tức hàng ngày nhanh nhất, chính xác nhất.</p>
+                <div class="footer-col">
+                    <span class="brand-wordmark footer-brand">DAILY<span>NEWS</span></span>
+                    <p class="footer-desc">Nhật báo điện tử cập nhật tin tức thời sự, kinh doanh, thế giới và công nghệ theo thời gian thực.</p>
+                    <p class="footer-source-note">Dữ liệu tin tức đồng bộ từ nguồn RSS chính thống, thời tiết từ Open-Meteo và tỷ giá thị trường quốc tế.</p>
                 </div>
-                <div class="footer-column">
-                    <h3>Về chúng tôi</h3>
-                    <ul>
-                        <li><a href="#">Giới thiệu</a></li>
-                        <li><a href="#">Tòa soạn</a></li>
-                        <li><a href="#">Thông tin liên hệ</a></li>
-                        <li><a href="#">Tuyển dụng</a></li>
+                <div class="footer-col">
+                    <h3>Chuyên mục</h3>
+                    <ul class="footer-cat-links">
+                        <li><a href="#category/Thời sự" data-category="Thời sự">Thời sự</a></li>
+                        <li><a href="#category/Thế giới" data-category="Thế giới">Thế giới</a></li>
+                        <li><a href="#category/Kinh doanh" data-category="Kinh doanh">Kinh doanh</a></li>
+                        <li><a href="#category/Công nghệ" data-category="Công nghệ">Công nghệ</a></li>
                     </ul>
                 </div>
-                <div class="footer-column">
-                    <h3>Chính sách</h3>
+                <div class="footer-col">
+                    <h3>Tòa soạn</h3>
                     <ul>
-                        <li><a href="#">Chính sách bảo mật</a></li>
-                        <li><a href="#">Điều khoản sử dụng</a></li>
-                        <li><a href="#">Quyền riêng tư</a></li>
-                        <li><a href="#">Khiếu nại</a></li>
+                        <li><a href="#" data-info="about">Giới thiệu</a></li>
+                        <li><a href="#" data-info="editorial">Ban biên tập</a></li>
+                        <li><a href="#" data-info="contact">Liên hệ tòa soạn</a></li>
+                        <li><a href="#" data-info="careers">Tuyển dụng</a></li>
                     </ul>
                 </div>
-                <div class="footer-column">
-                    <h3>Liên hệ</h3>
+                <div class="footer-col">
+                    <h3>Quy định</h3>
                     <ul>
-                        <li><a href="#">Email: info@dailynews.vn</a></li>
-                        <li><a href="#">Hotline: 1900 1234</a></li>
-                        <li><a href="#">Địa chỉ: 123 Đường ABC, Hà Nội</a></li>
+                        <li><a href="#" data-info="privacy">Chính sách bảo mật</a></li>
+                        <li><a href="#" data-info="terms">Điều khoản sử dụng</a></li>
+                        <li><a href="#" data-info="feedback">Khiếu nại &amp; Góp ý</a></li>
+                        <li><a href="mailto:info@dailynews.vn">info@dailynews.vn</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="copyright">
-                <p>&copy; 2024 Daily News. Bản quyền thuộc về Daily News.</p>
+            <div class="copyright-bar">
+                <p>&copy; <span id="copyright-year">2026</span> DailyNews Vietnam. All rights reserved.</p>
+                <button type="button" class="back-to-top" id="back-to-top">&uarr; Lên đầu trang</button>
             </div>
         </div>
     </footer>
 
+    <!-- Article Reader Modal -->
+    <div class="modal" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-article-title" aria-hidden="true">
+        <div class="modal-backdrop" id="article-modal-backdrop"></div>
+        <div class="modal-container article-modal-container">
+            <div class="reading-progress-track">
+                <div class="reading-progress-bar" id="reading-progress-bar"></div>
+            </div>
+            <div class="modal-toolbar">
+                <div class="modal-toolbar-left">
+                    <span class="cat-badge" id="modal-article-category"></span>
+                    <span class="source-pill" id="modal-article-source"></span>
+                </div>
+                <div class="modal-toolbar-actions">
+                    <button type="button" class="tool-btn" id="font-decrease" title="Giảm cỡ chữ">A-</button>
+                    <button type="button" class="tool-btn" id="font-increase" title="Tăng cỡ chữ">A+</button>
+                    <button type="button" class="tool-btn" id="tts-toggle" title="Nghe đọc bài viết">🔊 Nghe</button>
+                    <button type="button" class="tool-btn" id="modal-bookmark-btn" title="Lưu bài viết">🔖 Lưu</button>
+                    <button type="button" class="tool-btn" id="modal-share-btn" title="Sao chép liên kết">🔗 Chia sẻ</button>
+                    <button type="button" class="close-btn" id="close-article-modal" aria-label="Đóng">&times;</button>
+                </div>
+            </div>
+
+            <div class="article-modal-body" id="article-modal-body">
+                <article class="full-article">
+                    <h1 id="modal-article-title"></h1>
+                    <div class="article-meta-bar" id="modal-article-meta"></div>
+                    <figure class="article-hero-figure" id="modal-article-figure">
+                        <img id="modal-article-image" src="" alt="">
+                        <figcaption id="modal-article-caption"></figcaption>
+                    </figure>
+                    <p class="article-lead" id="modal-article-summary"></p>
+                    <div class="article-content" id="modal-article-content">
+                        <!-- Full paragraphs or live extraction -->
+                    </div>
+                    <div class="original-link-box hidden" id="original-link-box">
+                        <span>Tin tổng hợp từ nguồn chính thống.</span>
+                        <a id="original-article-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Đọc bài gốc tại nguồn &rarr;</a>
+                    </div>
+                </article>
+
+                <section class="comments-section" aria-label="Bình luận">
+                    <h3>Ý kiến bạn đọc (<span id="comments-count">0</span>)</h3>
+                    <form class="comment-form" id="comment-form">
+                        <input type="text" id="comment-author" placeholder="Họ tên của bạn (tùy chọn)" maxlength="50">
+                        <textarea id="comment-text" rows="3" placeholder="Chia sẻ góc nhìn của bạn về bài viết..." required maxlength="500"></textarea>
+                        <div class="comment-form-footer">
+                            <span class="comment-hint">Bình luận được lưu trên trình duyệt của bạn</span>
+                            <button type="submit" class="btn btn-primary">Gửi bình luận</button>
+                        </div>
+                    </form>
+                    <div class="comments-list" id="comments-list"></div>
+                </section>
+
+                <section class="related-section" aria-label="Tin liên quan">
+                    <h3>Tin liên quan</h3>
+                    <div class="related-grid" id="related-grid"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Articles Modal -->
+    <div class="modal" id="saved-modal" role="dialog" aria-modal="true" aria-labelledby="saved-modal-title" aria-hidden="true">
+        <div class="modal-backdrop" id="saved-modal-backdrop"></div>
+        <div class="modal-container saved-modal-container">
+            <div class="modal-toolbar">
+                <h2 id="saved-modal-title">🔖 Tin đã lưu</h2>
+                <button type="button" class="close-btn" id="close-saved-modal" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="saved-modal-body" id="saved-list"></div>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" aria-hidden="true">
+        <div class="modal-backdrop" id="info-modal-backdrop"></div>
+        <div class="modal-container info-modal-container">
+            <div class="modal-toolbar">
+                <h2 id="info-modal-title">Thông tin</h2>
+                <button type="button" class="close-btn" id="close-info-modal" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="info-modal-body" id="info-modal-body"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script src="js/data.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>
